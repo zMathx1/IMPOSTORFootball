@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Programa 912 - IMPOSTOR</title>
+  <style>
+    body {
+      background-color: #0b0f1a;
+      color: #e0e6f0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 30px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      margin-top: 40px;
+    }
+    select, button {
+      padding: 10px;
+      font-size: 1em;
+      margin: 10px;
+      background-color: #1c1f2b;
+      color: white;
+      border: 2px solid #00bfff;
+      border-radius: 5px;
+    }
+    #resultado {
+      margin-top: 20px;
+      font-size: 1.5em;
+      font-weight: bold;
+      color: #00ffcc;
+    }
+
+    /* LOGO Champions 2024 estilo más vistoso */
+
+    .logo-champions {
+      position: relative;
+      margin: 20px auto;
+      width: 150px;
+      height: 150px;
+      cursor: default;
+      filter: drop-shadow(0 0 6px #00bfff80);
+      animation: pulseGlow 3s infinite ease-in-out;
+    }
+
+    /* Círculo blanco y bordes */
+    .logo-champions circle.background {
+      fill: #fff;
+      stroke: #001f7f;
+      stroke-width: 3;
+    }
+
+    /* Paneles estrellas azul oscuro */
+    .logo-champions polygon.star-panel {
+      fill: #001f7f;
+      filter: drop-shadow(0 0 2px #0044ccaa);
+      transition: fill 0.3s;
+    }
+
+    /* Círculo central */
+    .logo-champions circle.center {
+      fill: #001f7f;
+      filter: drop-shadow(0 0 4px #0044cccc);
+    }
+
+    /* Destellos animados */
+    .destello {
+      position: absolute;
+      background: radial-gradient(circle, #00bfffcc 0%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(6px);
+      animation: brillo 4s infinite alternate;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .destello1 {
+      width: 50px;
+      height: 50px;
+      top: -20px;
+      left: -20px;
+      animation-delay: 0s;
+    }
+    .destello2 {
+      width: 40px;
+      height: 40px;
+      bottom: -15px;
+      right: -15px;
+      animation-delay: 2s;
+    }
+
+    /* Rayos alrededor - líneas animadas */
+    .rayos-container {
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      top: -10px;
+      left: -10px;
+      pointer-events: none;
+      animation: rotateRays 10s linear infinite;
+      z-index: 9;
+    }
+    .rayo {
+      position: absolute;
+      width: 2px;
+      height: 20px;
+      background: linear-gradient(180deg, #00bfff, transparent);
+      border-radius: 1px;
+      top: 0;
+      left: 50%;
+      transform-origin: bottom center;
+      opacity: 0.7;
+      filter: drop-shadow(0 0 3px #00bfffaa);
+    }
+    /* Distribuir 12 rayos en círculo */
+    .rayo:nth-child(1)  { transform: rotate(0deg) translateX(-50%) ; }
+    .rayo:nth-child(2)  { transform: rotate(30deg) translateX(-50%) ; }
+    .rayo:nth-child(3)  { transform: rotate(60deg) translateX(-50%) ; }
+    .rayo:nth-child(4)  { transform: rotate(90deg) translateX(-50%) ; }
+    .rayo:nth-child(5)  { transform: rotate(120deg) translateX(-50%) ; }
+    .rayo:nth-child(6)  { transform: rotate(150deg) translateX(-50%) ; }
+    .rayo:nth-child(7)  { transform: rotate(180deg) translateX(-50%) ; }
+    .rayo:nth-child(8)  { transform: rotate(210deg) translateX(-50%) ; }
+    .rayo:nth-child(9)  { transform: rotate(240deg) translateX(-50%) ; }
+    .rayo:nth-child(10) { transform: rotate(270deg) translateX(-50%) ; }
+    .rayo:nth-child(11) { transform: rotate(300deg) translateX(-50%) ; }
+    .rayo:nth-child(12) { transform: rotate(330deg) translateX(-50%) ; }
+
+    @keyframes brillo {
+      from {opacity: 0.4;}
+      to {opacity: 1;}
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        filter: drop-shadow(0 0 6px #00bfff80);
+      }
+      50% {
+        filter: drop-shadow(0 0 14px #00ffffcc);
+      }
+    }
+
+    @keyframes rotateRays {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Logo Champions 2024 con animaciones -->
+  <div class="logo-champions" aria-label="Logo pelota oficial Champions League 2024">
+    <svg viewBox="0 0 64 64" width="150" height="150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <circle class="background" cx="32" cy="32" r="30"/>
+      <!-- Paneles estrella -->
+      <polygon class="star-panel" points="32,4 37,22 56,22 40,36 46,56 32,43 18,56 24,36 8,22 27,22" />
+      <circle class="center" cx="32" cy="32" r="5" />
+    </svg>
+
+    <div class="destello destello1"></div>
+    <div class="destello destello2"></div>
+
+    <div class="rayos-container" aria-hidden="true">
+      <div class="rayo"></div>
+      <div class="rayo"></div>
+      <div class="rayo"></div>
+      <div class="rayo"></div>
+      <div class="rayo"></div>
+      <div class="rayo"></div>
+      <div class="rayo"></div>
+      <div class="rayo"></div>
+      <div class="rayo"></div>
+      <div class="rayo"></div>
+      <div class="rayo"></div>
+      <div class="rayo"></div>
+    </div>
+  </div>
+
+  <p>Juego del impostor: en cada ronda, 3 reciben el mismo jugador famoso. 1 es el IMPOSTOR. No reveles tu rol.</p>
+  <div class="container">
+    <label for="ronda">Selecciona la ronda:</label>
+    <select id="ronda"></select>
+
+    <label for="jugador">Selecciona tu número de jugador:</label>
+    <select id="jugador">
+      <option value="0">Jugador 1</option>
+      <option value="1">Jugador 2</option>
+      <option value="2">Jugador 3</option>
+      <option value="3">Jugador 4</option>
+    </select>
+
+    <br />
+    <button onclick="mostrarRol()">Mostrar rol</button>
+    <div id="resultado"></div>
+  </div>
+
+  <script>
+    const jugadoresFamosos = [
+      "Messi", "Cristiano", "Mbappé", "Haaland", "Neymar",
+      "Vinícius", "Modric", "Kanté", "Griezmann", "Bellingham",
+      "De Bruyne", "Lautaro", "Dibu Martínez", "Pedri", "Gavi",
+      "Lewandowski", "Salah", "Rashford", "Kane", "Foden",
+      "João Félix", "Enzo Fernández", "Valverde", "Casemiro", "Toni Kroos",
+      "Sané", "Mason Mount", "Jude Bellingham", "Osimhen", "Di María"
+    ];
+
+    const rondas = [];
+    for (let i = 0; i < 30; i++) {
+      const nombres = [...jugadoresFamosos];
+      const jugadorReal = nombres.splice(i, 1)[0];
+      const impostorIndex = Math.floor(Math.random() * 4);
+      const ronda = new Array(4).fill(jugadorReal);
+      ronda[impostorIndex] = "IMPOSTOR";
+      rondas.push(ronda);
+    }
+
+    const selectRonda = document.getElementById("ronda");
+    for (let i = 0; i < 30; i++) {
+      const option = document.createElement("option");
+      option.value = i;
+      option.text = `Ronda ${i + 1}`;
+      selectRonda.appendChild(option);
+    }
+
+    function mostrarRol() {
+      const rondaSeleccionada = parseInt(document.getElementById("ronda").value);
+      const jugadorSeleccionado = parseInt(document.getElementById("jugador").value);
+      const rol = rondas[rondaSeleccionada][jugadorSeleccionado];
+      document.getElementById("resultado").textContent = `Tu rol es: ${rol}`;
+    }
+  </script>
+
+</body>
+</html>
